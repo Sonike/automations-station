@@ -1,0 +1,16 @@
+{
+  "source": "you",
+  "rooms": {
+    "kitchen": [
+      {"name": "Kitchen Ceiling Light", "keywords": ["kitchen", "ceiling", "light"], "count": 1},
+      {"name": "Kitchen Motion Sensor", "keywords": ["kitchen", "motion", "sensor"], "count": 1}
+    ],
+    "office": [
+      {"name": "Office Reading Lamp", "keywords": ["office", "reading", "lamp"], "count": 1},
+      {"name": "Office Fan", "keywords": ["office", "fan"], "count": 1}
+    ],
+    "hallway": [
+      {"name": "Garden Plug", "keywords": ["garden", "plug"], "count": 1}
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+.env
+# Anything the tool writes about a real house stays local
+house.json
+house.md
+declared.json
+runnables.json
+ideas.json
+history.jsonl
+journal.jsonl
+station.log
+daily.log
+latest-report.html
+reports/
+backups/
+built/
+archive/
+data/

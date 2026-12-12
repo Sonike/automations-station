@@ -1,0 +1,107 @@
+{
+  "generated": "2026-12-11T22:20:03.973571",
+  "url": "http://homeassistant.local:8123",
+  "adjacency": [
+    {
+      "from": "kitchen",
+      "to": "hallway",
+      "walks": 25,
+      "source": "observed",
+      "confidence": "strong"
+    }
+  ],
+  "notes": {},
+  "unplaced": [
+    {
+      "entity_id": "switch.garden_plug",
+      "name": "Garden Plug",
+      "role": "switch",
+      "online": true
+    }
+  ],
+  "rooms": {
+    "kitchen": {
+      "name": "Kitchen",
+      "floor": "Ground floor",
+      "offline": [],
+      "devices": {
+        "motion": [
+          {
+            "entity_id": "binary_sensor.kitchen_motion",
+            "name": "Kitchen Motion",
+            "online": true,
+            "make": "Acme",
+            "model": "M1",
+            "device": "Kitchen Motion"
+          }
+        ],
+        "light": [
+          {
+            "entity_id": "light.kitchen_ceiling",
+            "name": "Kitchen Ceiling",
+            "online": true,
+            "make": null,
+            "model": null,
+            "device": "Kitchen Ceiling"
+          }
+        ]
+      }
+    },
+    "hallway": {
+      "name": "Hallway",
+      "floor": "Ground floor",
+      "offline": [],
+      "devices": {
+        "motion": [
+          {
+            "entity_id": "binary_sensor.hallway_motion",
+            "name": "Hallway Motion",
+            "online": true,
+            "make": "Acme",
+            "model": "M1",
+            "device": "Hallway Motion"
+          }
+        ]
+      }
+    },
+    "office": {
+      "name": "Office",
+      "floor": "Ground floor",
+      "offline": [
+        "light.office_reading_lamp"
+      ],
+      "devices": {
+        "light": [
+          {
+            "entity_id": "light.office_reading_lamp",
+            "name": "Office Reading Lamp",
+            "online": false,
+            "make": null,
+            "model": null,
+            "device": "Office Reading Lamp"
+          }
+        ],
+        "cover": [
+          {
+            "entity_id": "cover.office_blind",
+            "name": "Office Blind",
+            "online": true,
+            "make": null,
+            "model": null,
+            "device": "Office Blind"
+          }
+        ],
+        "ambient": [
+          {
+            "entity_id": "sensor.office_temperature",
+            "name": "Office Temperature",
+            "online": true,
+            "make": null,
+            "model": null,
+            "device": "Office Sensor"
+          }
+        ]
+      }
+    }
+  }
+}
