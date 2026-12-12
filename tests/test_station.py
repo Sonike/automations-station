@@ -1,9 +1,11 @@
 """Automations Station tests. Everything runs against tests/fake_ha.py; no network."""
 import json
 import os
+import shutil
 import stat
 import subprocess
 import sys
+import sysconfig
 from datetime import timedelta
 from pathlib import Path
 
@@ -285,10 +287,17 @@ def test_plain_rules_refuse_nonsense(station, house):
 
 # ---------------------------------------------------------------- cli + examples
 
-def test_cli_help_runs_without_home_assistant(tmp_path):
+@pytest.mark.parametrize("installed", [False, True], ids=["source", "installed"])
+def test_cli_help_runs_without_home_assistant(tmp_path, installed):
+    if installed:
+        executable = shutil.which("astation", path=sysconfig.get_path("scripts"))
+        assert executable, "install requirements-dev.txt to test the console script"
+        command = [executable]
+    else:
+        command = [sys.executable, str(ROOT / "astation.py")]
     env = {k: v for k, v in os.environ.items() if k not in ("HA_TOKEN", "HOME_ASSISTANT_TOKEN")}
     env["ASTATION_DIR"] = str(tmp_path)
-    out = subprocess.run([sys.executable, str(ROOT / "astation.py"), "--help"],
+    out = subprocess.run([*command, "--help"],
                          capture_output=True, text=True, env=env, cwd=tmp_path)
     assert out.returncode == 0 and "audit" in out.stdout
 

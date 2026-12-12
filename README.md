@@ -20,33 +20,28 @@ Built by **Joe Budds / SavvyTech** (first version 2026).
 You need Python 3.10+ and a Home Assistant you can reach from this computer.
 
 1. In Home Assistant, open your **profile → Security → Long-lived access tokens → Create token**. Copy it.
-2. Install and configure:
+2. With [pipx](https://pipx.pypa.io/stable/installation/) on your PATH, install the command:
 
 ```bash
-git clone https://github.com/Jbeezy918/automations-station.git
-cd automations-station
-python3 -m pip install -r requirements.txt
-cp .env.example .env        # then paste your token after HA_TOKEN=
+pipx install git+https://github.com/Jbeezy918/automations-station
 ```
 
-Or use environment variables instead of a `.env` file:
+3. Set `HA_URL` and `HA_TOKEN` in a `.env` file in the directory where you run `astation`, or in `~/.automations-station/.env` to use the same settings from any directory. Replace the example values with your own. You can also export these variables in your shell.
+
+```dotenv
+HA_URL=http://homeassistant.local:8123
+HA_TOKEN=your-long-lived-token
+```
+
+4. Run it:
 
 ```bash
-export HA_URL=http://homeassistant.local:8123
-export HA_TOKEN=your-long-lived-token
+astation                 # the board: every automation, when it last ran
+astation audit           # what is wrong, and why
+astation report --open   # the HTML dashboard
+astation map             # room-by-room map (house.md + house.json)
+astation offline         # everything not answering, grouped
 ```
-
-3. Run it:
-
-```bash
-python3 astation.py                 # the board: every automation, when it last ran
-python3 astation.py audit           # what is wrong, and why
-python3 astation.py report --open   # the HTML dashboard
-python3 astation.py map             # room-by-room map (house.md + house.json)
-python3 astation.py offline         # everything not answering, grouped
-```
-
-Tip: `alias astation="python3 /path/to/automations-station/astation.py"`.
 
 ## Commands
 
@@ -67,7 +62,7 @@ Tip: `alias astation="python3 /path/to/automations-station/astation.py"`.
 | `wipe` | pause (or with `--delete`, remove) automations; a dry run unless you add `--apply` |
 | `daily --hour 8` | macOS: run the audit every morning (`--uninstall` removes it) |
 
-Flags: `--days 30`, `--json`, `--quiet`, `--report`, `--open`. Run `python3 astation.py --help` for all of them.
+Flags: `--days 30`, `--json`, `--quiet`, `--report`, `--open`. Run `astation --help` for all of them.
 
 `examples/` shows what the map files look like (for a made-up house) and the format of an inventory list.
 

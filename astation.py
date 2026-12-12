@@ -6,16 +6,16 @@ fired, that it points at a light you replaced in June, or that two of them are f
 the same curtain. This does, against your live Home Assistant (HA_URL) — read-only unless a
 command says otherwise, nothing invented, nothing mocked.
 
-    automations-station                  the board: every automation, when it last ran, how often
-    automations-station audit            health report — dead, stale, broken, conflicting
-    automations-station show curtains    one automation in full: triggers, targets, recent runs
-    automations-station pause <name>     turn one off        (journaled, undoable)
-    automations-station resume <name>    turn one back on    (journaled, undoable)
-    automations-station run <name>       fire it now, on purpose
-    automations-station backup           snapshot every automation's config to disk
-    automations-station restore <file>   put a snapshot back
-    automations-station report           write + open the HTML dashboard
-    automations-station build "..."      build one from plain words (entity-checked, asks first)
+    astation                  the board: every automation, when it last ran, how often
+    astation audit            health report — dead, stale, broken, conflicting
+    astation show curtains    one automation in full: triggers, targets, recent runs
+    astation pause <name>     turn one off        (journaled, undoable)
+    astation resume <name>    turn one back on    (journaled, undoable)
+    astation run <name>       fire it now, on purpose
+    astation backup           snapshot every automation's config to disk
+    astation restore <file>   put a snapshot back
+    astation report           write + open the HTML dashboard
+    astation build "..."      build one from plain words (entity-checked, asks first)
 
 Three things it will not do, because they are how automation managers wreck a house:
 
@@ -557,7 +557,7 @@ def pick(data: dict, query: str) -> dict:
         score = hits * 2 + (5 if q in hay else 0) + (3 if hay.startswith(q) else 0)
         scored.append((score, -len(r["name"]), r))
     if not scored:
-        sys.exit(f"No automation matches {query!r}. Run `automations-station` to see them all.")
+        sys.exit(f"No automation matches {query!r}. Run `astation` to see them all.")
     scored.sort(key=lambda s: (-s[0], s[1]))
     if len(scored) > 1 and scored[0][0] == scored[1][0]:
         print(f"{C['y']}More than one matches {query!r}:{C['x']}")
@@ -765,7 +765,7 @@ read in {data['elapsed']:.1f}s · {datetime.now():%A %d %B %Y, %H:%M}</div>
 <tbody>{''.join(cells(r) for r in rows)}</tbody></table>
 {('<h2>Devices controlled by more than one live automation</h2><ul>' + conflict_html + '</ul>') if conflict_html else ''}
 <footer>Every number here came from Home Assistant's own logbook and entity registry.
-Nothing on this page is estimated. &nbsp;·&nbsp; automations-station report</footer>
+Nothing on this page is estimated. &nbsp;·&nbsp; astation report</footer>
 </main>"""
     path = REPORTS / f"report-{datetime.now():%Y%m%d-%H%M}.html"
     path.write_text(page)
@@ -2863,12 +2863,12 @@ def install_daily(hour: int = 8, uninstall: bool = False) -> None:
 SPEAK = sys.stdout.isatty()
 
 
-def main() -> int:
+def _run() -> int:
     global SPEAK
     ap = argparse.ArgumentParser(
-        prog="automations-station", description="The control room for your Home Assistant automations.",
+        prog="astation", description="The control room for your Home Assistant automations.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="Start with `automations-station audit`. It only reads.")
+        epilog="Start with `astation audit`. It only reads.")
     ap.add_argument("command", nargs="?", default="list",
                     choices=["list", "problems", "audit", "show", "pause", "resume", "run",
                              "backup", "restore", "report", "build", "daily", "history",
@@ -2944,7 +2944,7 @@ def main() -> int:
 
     if a.command == "history":
         if not HISTORY.exists():
-            print("No audits recorded yet. Run `automations-station audit`.")
+            print("No audits recorded yet. Run `astation audit`.")
             return 0
         print(f"\n{C['b']}Audit history{C['x']}\n")
         print(f"{C['dim']}{'WHEN':<18}{'TOTAL':>6}{'LIVE':>6}{'RUNS':>7}{'BROKEN':>8}"
@@ -2960,12 +2960,12 @@ def main() -> int:
         if not a.args:
             snaps = sorted(BACKUPS.glob("*.json"), reverse=True) if BACKUPS.exists() else []
             if not snaps:
-                sys.exit("No snapshots yet. Run `automations-station backup` first.")
+                sys.exit("No snapshots yet. Run `astation backup` first.")
             print(f"\n{C['b']}Snapshots{C['x']}  {C['dim']}(newest first){C['x']}\n")
             for s in snaps[:15]:
                 n = len(json.loads(s.read_text())["automations"])
                 print(f"   {s.name}   {C['dim']}{n} automations{C['x']}")
-            print(f"\n   automations-station restore {snaps[0].name} [--apply]\n")
+            print(f"\n   astation restore {snaps[0].name} [--apply]\n")
             return 0
         target = Path(a.args[0])
         if not target.exists():
@@ -3099,11 +3099,11 @@ def main() -> int:
         path = backup(data)
         print(f"{C['g']}Snapshot saved:{C['x']} {path}\n"
               f"{C['dim']}{len(data['rows'])} automations. "
-              f"Put one back with `automations-station restore {path.name}`.{C['x']}")
+              f"Put one back with `astation restore {path.name}`.{C['x']}")
         return 0
 
     if not a.args:
-        sys.exit(f"Which automation? `automations-station {a.command} <name>`")
+        sys.exit(f"Which automation? `astation {a.command} <name>`")
     row = pick(data, " ".join(a.args))
 
     if a.command == "show":
@@ -3128,10 +3128,14 @@ def main() -> int:
     return 0
 
 
-if __name__ == "__main__":
+def main() -> int:
     try:
-        sys.exit(main())
+        return _run()
     except KeyboardInterrupt:
         sys.exit(130)
     except RuntimeError as e:
         sys.exit(f"\n{C['r']}{e}{C['x']}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

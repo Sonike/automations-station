@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=66.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "automations-station"
+version = "0.1.0"
+description = "Audit and manage Home Assistant automations from the command line."
+readme = "README.md"
+requires-python = ">=3.10"
+dynamic = ["dependencies"]
+
+[project.scripts]
+astation = "astation:main"
+
+[tool.setuptools]
+py-modules = ["astation"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
